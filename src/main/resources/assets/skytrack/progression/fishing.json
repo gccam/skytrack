@@ -1,0 +1,9 @@
+{
+  "_format": "Each stage lists Hypixel item IDs (the 'id' field from the items API). Fill these in yourself.",
+  "stages": [
+    { "name": "Early game", "note": "", "items": [] },
+    { "name": "Mid game",   "note": "", "items": [] },
+    { "name": "Late game",  "note": "", "items": [] },
+    { "name": "End game",   "note": "", "items": [] }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "skytrack",
+  "version": "${version}",
+  "name": "SkyTrack",
+  "description": "Hypixel SkyBlock companion: item database, museum and accessory tracker, skill and slayer progression, and AH/bazaar prices. Display only: it never automates in-game actions.",
+  "authors": ["gccam"],
+  "contact": {
+    "homepage": "https://github.com/gccam"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.skytrack.SkyTrackClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*",
+    "fabric-language-kotlin": ">=1.14.1",
+    "guilib": ">=0.12.20"
+  }
+}

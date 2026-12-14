@@ -1,0 +1,22 @@
+# Build output
+.gradle/
+.kotlin/
+build/
+out/
+bin/
+
+# Dev game folder: holds your Hypixel API key (config/skytrack/settings.json),
+# synced player data, caches, worlds and logs. Never commit it.
+run/
+
+# Belt and braces: SkyTrack's private files, wherever they end up
+**/config/skytrack/settings.json
+**/config/skytrack/player.json
+*.env
+local.properties
+
+# Editors / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store

@@ -1,0 +1,62 @@
+plugins {
+    // Unobfuscated Loom: required for Minecraft 26.1+ (no mappings line needed)
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+    // Kotlin, for the GuiLib-based UI (src/main/kotlin). The data layer stays Java.
+    id 'org.jetbrains.kotlin.jvm' version "${kotlin_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    // SkyblockOverhaul's Maven, only for GuiLib (net.sbo).
+    exclusiveContent {
+        forRepository {
+            maven { url = 'https://skyblockoverhaul.github.io/maven' }
+        }
+        filter { includeGroup 'net.sbo' }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    implementation "net.fabricmc:fabric-language-kotlin:${project.fabric_kotlin_version}"
+
+    // GuiLib: web-style UI (Kotlin DSL + CSS). Bundled jar-in-jar so players don't install it separately.
+    implementation "net.sbo:guilib-${project.minecraft_version}-fabric:${project.guilib_version}"
+    include "net.sbo:guilib-${project.minecraft_version}-fabric:${project.guilib_version}"
+}
+
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
+java {
+    withSourcesJar()
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+kotlin {
+    jvmToolchain(25)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 25
+}
+
+jar {
+    from("LICENSE") {
+        rename { "${it}_${project.base.archivesName.get()}" }
+    }
+}
