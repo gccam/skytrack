@@ -1,92 +1,67 @@
 # SkyTrack
 
-An Alecaframe-style companion for Hypixel SkyBlock, built as a client-only Fabric mod for Minecraft 26.2.
-Press **K** in game to open it. It has two parts:
-- **Items:** a searchable database of every SkyBlock item, colored by rarity.
-- **Skill tabs:** item progression stages for each main skill.
+A Hypixel SkyBlock companion for Minecraft 26.2 (Fabric, client-side only).
+Press **K** in game to open it.
 
-## Stack
+SkyTrack **only displays information**: Hypixel's public API data and your own profile.
+It never clicks, moves, sends chat or performs any in-game action for you.
 
-| Piece | Version |
-|---|---|
-| Minecraft | 26.2 (unobfuscated, Mojang names) |
-| Fabric Loader | 0.19.3+ |
-| Fabric Loom | 1.17 (`net.fabricmc.fabric-loom`, no mappings line) |
-| Fabric API | 0.154.0+26.2 or newer |
-| Gradle | 9.5.1 |
-| Java | 25 |
+## Features
 
-Get current versions at https://fabricmc.net/develop (pick 26.2) and update `gradle.properties` to match.
+- **Items:** a searchable database of every museum item, with rarity, type, tags, upgrade paths,
+  stats, in-game tooltips, star costs and filters (type, rarity, activity, slayer, game stage).
+- **Museum:** see which items you've donated (upgrades count for their lower tiers), with a progress bar
+  and Donated / Not donated filters.
+- **Accessories:** every accessory, which ones you own or have covered by an upgrade, which are
+  recombobulated, your unique-accessory count and estimated magical power.
+- **Cheapest MP:** the cheapest ways to raise your magical power, in coins per MP, using auction
+  house and bazaar prices (including crafting from bazaar ingredients and recombobulators).
+- **Prices:** lowest BIN, bazaar buy/sell and a full craft-cost breakdown on every item.
+- **Skills and slayers:** items grouped by game stage for Mining, Foraging, Combat and Fishing, and by
+  required slayer level for all six slayer bosses.
 
-## Layout
+## Install
+
+Requires Minecraft **26.2**, Java 25 and:
+
+- [Fabric Loader](https://fabricmc.net/use/) 0.19.5 or newer
+- [Fabric API](https://modrinth.com/mod/fabric-api)
+- [Fabric Language Kotlin](https://modrinth.com/mod/fabric-language-kotlin)
+
+Put `skytrack-<version>.jar` and those mods in your `mods` folder. GuiLib is already included.
+
+### Linking your SkyBlock profile (optional)
+
+Owned items, museum donations and accessories need a Hypixel API key, which you get from the
+[Hypixel Developer Dashboard](https://developer.hypixel.net). Paste it in **SkyTrack → Settings**.
+
+- Use **your own** key. Never share it: it's stored only on your computer
+  (`config/skytrack/settings.json`) and is sent only to `api.hypixel.net`.
+- Everything else (items, prices) works without a key.
+
+## Building
 
 ```
-skytrack/
-├── build.gradle / settings.gradle / gradle.properties
-├── gradle/wrapper/gradle-wrapper.properties
-└── src/main/
-    ├── java/dev/skytrack/
-    │   ├── SkyTrackClient.java        hotkey + startup loading
-    │   ├── data/
-    │   │   ├── ItemDatabase.java      downloads, caches, and searches the Hypixel item list
-    │   │   ├── SkyblockItem.java      one item (id, name, tier, category, material)
-    │   │   ├── Skill.java             the skill tabs
-    │   │   └── Progression.java       reads progression/*.json
-    │   └── gui/SkyTrackScreen.java    the in-game window
-    └── resources/
-        ├── fabric.mod.json
-        └── assets/skytrack/
-            ├── lang/en_us.json
-            └── progression/<skill>.json   your curated item paths
+./gradlew build        # jar in build/libs/
+./gradlew runClient    # dev client
 ```
 
-Item data comes from `https://api.hypixel.net/v2/resources/skyblock/items`, which needs no API key.
-It's cached at `config/skytrack/items.json` and refreshed every 24 hours.
+Stack: Fabric Loom 1.17, Fabric Loader 0.19.5, Fabric API 0.161.0+26.2, Kotlin 2.4, Java 25, Gradle 9.5.1.
+The UI is written in Kotlin with SBO GuiLib (`src/main/kotlin`), the data layer in Java (`src/main/java`).
 
-## First-time setup
+## Credits
 
-1. Install **JDK 25** (Temurin is a good choice) and **IntelliJ IDEA Community**, plus the *Minecraft Development* plugin.
-2. Open the `skytrack` folder in IntelliJ as a Gradle project.
-3. This zip has no Gradle wrapper jar. Generate one with `gradle wrapper --gradle-version 9.5.1`. If you don't have Gradle installed, generate a blank 26.2 project at https://fabricmc.net/develop/template and copy its `gradlew`, `gradlew.bat` and `gradle/wrapper/gradle-wrapper.jar` into this folder.
-4. Run `./gradlew genSources`, then `./gradlew runClient`.
-5. Join Hypixel (or a singleplayer world) and press **K**.
+- **[SBO GuiLib](https://github.com/SkyblockOverhaul)** by the SkyblockOverhaul team: the UI framework.
+  Bundled unmodified under the **GNU LGPL v3.0**. See `licenses/` and the note at the end of `LICENSE`.
+- **[Hypixel Public API](https://api.hypixel.net)**: items, bazaar, auctions, profiles and museum data.
+- **[NotEnoughUpdates repository](https://github.com/NotEnoughUpdates/NotEnoughUpdates-REPO)**: item
+  tooltips, crafting recipes and accessory upgrade lists.
+- **[Fabric](https://fabricmc.net)** and **Fabric Language Kotlin**.
+- Layout inspired by AlecaFrame.
 
-## Development assignments
+SkyTrack is a fan project. It is not affiliated with or endorsed by Hypixel Inc., Mojang Studios,
+Microsoft, AlecaFrame or the NotEnoughUpdates team.
 
-Work through these in order. Each one ends with something you can see in game.
+## License
 
-**1. Get it building (expect 1 evening).**
-Run `runClient` and fix any compile errors. The code follows the 26.2 Fabric docs, but a few names may differ in your exact versions, so check these first:
-`KeyMappingHelper` (package), `GuiGraphicsExtractor.fill`, `EditBox`, `rebuildWidgets`, `mouseScrolled`.
-IntelliJ's autocomplete on the decompiled sources is the fastest way to find the right names.
-Done when: K opens the window and the Items tab shows a number of items.
-
-**2. Get to know the item data.**
-Open `config/skytrack/items.json` and look at a few items, such as a weapon, a tool and an armor piece.
-Write down which fields matter for progression: `category`, `tier`, `requirements`, `stats`, `npc_sell_price`.
-Add the useful ones to `SkyblockItem`.
-Done when: hovering an item row shows its stats in a tooltip.
-
-**3. Add filters to the Items tab.**
-Add a category dropdown (SWORD, PICKAXE, HOE, HELMET…) and a rarity filter next to the search bar.
-Done when: you can show "all LEGENDARY swords".
-
-**4. Fill in one skill path.**
-Pick the skill you know best (Farming is a good start) and fill `progression/farming.json` with real item IDs for each stage.
-Unknown IDs show in red, which helps you catch typos.
-Done when: the Farming tab shows a full path with no red lines.
-
-**5. Show item icons.**
-Each item has a `material` field (and `skin` for player heads). Render the vanilla item next to each row.
-Done when: rows show icons.
-
-**6. Track what you own (the Alecaframe part).**
-Read the player's inventory and the SkyBlock item ID from each stack's custom data (`ExtraAttributes.id`), then mark progression items as owned or missing.
-Done when: owned items show a green check.
-
-Later ideas: Bazaar/AH prices (`/v2/skyblock/bazaar` needs no key), a "next upgrade" suggestion per skill, and an armor set tab.
-
-## Hypixel rules
-
-Keep the mod to information display only. Reading public API data and your own inventory is the kind of thing allowed QoL mods (Skyblocker, Firmament) do.
-Don't automate any in-game actions. Check Hypixel's allowed-modifications policy before you share the mod.
+SkyTrack is released under the [MIT License](LICENSE). The bundled GuiLib keeps its own license (LGPL-3.0).

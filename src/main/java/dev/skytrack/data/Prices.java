@@ -66,7 +66,9 @@ public final class Prices {
     }
 
     private static Craft craft(String id, int depth) {
-        long key = version();
+        // Only new prices invalidate results. A newly downloaded recipe can't change a result that was
+        // already complete, and results still waiting on recipes are never cached (see below).
+        long key = ((long) Bazaar.version() << 32) ^ AuctionPrices.version();
         if (key != cacheKey) {
             CACHE.clear();
             cacheKey = key;
@@ -95,8 +97,8 @@ public final class Prices {
             lines.sort((a, b) -> Double.compare(b.total(), a.total()));
             result = new Craft(total, List.copyOf(lines), complete, loading);
         }
-        // Don't cache LOADING: the next call should look again.
-        if (result != LOADING) CACHE.put(cacheId, result);
+        // Don't cache anything still waiting on a recipe download: the next call should look again.
+        if (result == null || !result.loading()) CACHE.put(cacheId, result);
         return result;
     }
 

@@ -203,16 +203,21 @@ private val App = component("SkyTrack") {
 
     // Item data, tooltips, recipes and prices load in the background: re-render as they arrive.
     val seenPrices = useRef(-1L)
+    val lastPriceRender = useRef(0L)
     useInterval(400) {
         val loadingLore = Nav.page == Page.DETAIL && Nav.detail?.let { d ->
             ItemLore.get(d.pieces()[Nav.piece.coerceIn(0, d.pieces().size - 1)].id()).state() == ItemLore.State.LOADING
         } == true
+        // Prices and recipes trickle in for a while; redraw for them at most every 1.5 s, not every tick.
         val pricePage = Nav.page == Page.ACCESSORIES || Nav.page == Page.DETAIL
-        val pricesChanged = pricePage && Prices.version() != seenPrices.current
-        if (pricesChanged) seenPrices.current = Prices.version()
-        if (ItemDatabase.all().isEmpty() || loadingLore || PlayerData.state() == PlayerData.State.SYNCING ||
-            pricesChanged || (pricePage && AuctionPrices.scanning())
-        ) rerender()
+        val now = System.currentTimeMillis()
+        val priceUpdate = pricePage && now - lastPriceRender.current >= 1500 &&
+            (Prices.version() != seenPrices.current || AuctionPrices.scanning())
+        if (priceUpdate) {
+            seenPrices.current = Prices.version()
+            lastPriceRender.current = now
+        }
+        if (ItemDatabase.all().isEmpty() || loadingLore || PlayerData.state() == PlayerData.State.SYNCING || priceUpdate) rerender()
     }
     if (Nav.page == Page.ACCESSORIES || Nav.page == Page.DETAIL) Prices.ensureFresh()
 

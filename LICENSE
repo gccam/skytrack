@@ -23,6 +23,11 @@ SOFTWARE.
 ---------------------------------------------------------------------------
 Third-party components bundled in the mod jar:
 
-SBO GuiLib (net.sbo:guilib) is included unmodified and is licensed under the
-GNU Lesser General Public License v3.0 (https://www.gnu.org/licenses/lgpl-3.0.html).
-Its license and source are available from https://github.com/SkyblockOverhaul.
+SBO GuiLib (net.sbo:guilib, by the SkyblockOverhaul team) is included
+unmodified, as a separate jar inside the mod jar (META-INF/jars/). It is
+licensed under the GNU Lesser General Public License v3.0, not under the MIT
+license above. The LGPL-3.0 text and the GPL-3.0 text it refers to are in
+licenses/ (in this repository and inside the mod jar). You may replace the
+bundled GuiLib jar with your own build of it.
+GuiLib source and releases: https://github.com/SkyblockOverhaul
+Maven: https://skyblockoverhaul.github.io/maven

@@ -59,4 +59,8 @@ jar {
     from("LICENSE") {
         rename { "${it}_${project.base.archivesName.get()}" }
     }
+    // GuiLib is bundled (jar-in-jar) under LGPL-3.0, which asks for its license texts to ship with it.
+    from("licenses") {
+        into "licenses"
+    }
 }

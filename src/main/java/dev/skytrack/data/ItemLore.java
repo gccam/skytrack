@@ -49,6 +49,7 @@ public final class ItemLore {
     private static final java.util.concurrent.ExecutorService POOL = java.util.concurrent.Executors.newFixedThreadPool(6, r -> {
         Thread t = new Thread(r, "SkyTrack NEU");
         t.setDaemon(true);
+        t.setPriority(Thread.MIN_PRIORITY);
         return t;
     });
 
