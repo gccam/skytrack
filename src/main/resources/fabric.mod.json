@@ -6,7 +6,9 @@
   "description": "Hypixel SkyBlock companion: item database, museum and accessory tracker, skill and slayer progression, and AH/bazaar prices. Display only: it never automates in-game actions.",
   "authors": ["gccam"],
   "contact": {
-    "homepage": "https://github.com/gccam"
+    "homepage": "https://github.com/gccam/skytrack",
+    "sources": "https://github.com/gccam/skytrack",
+    "issues": "https://github.com/gccam/skytrack/issues"
   },
   "license": "MIT",
   "environment": "client",
